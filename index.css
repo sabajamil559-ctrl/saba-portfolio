@@ -1,0 +1,130 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1E293B;
+  background: #FFFFFF;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pf {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Scroll reveal classes */
+.rv {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rv.v {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rl {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rl.v {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rs {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rs.v {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Glass morphism */
+.gl {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(11, 26, 46, 0.06);
+}
+
+.gd {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Card hover */
+.ch {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ch:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(11, 26, 46, 0.12);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F9FC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .rv, .rl, .rs {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Responsive nav */
+@media (max-width: 768px) {
+  .dnav {
+    display: none !important;
+  }
+  .mtog {
+    display: block !important;
+  }
+}
